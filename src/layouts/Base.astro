@@ -51,7 +51,7 @@ const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.ur
 
 type MenuItem = { label: string; href: string; icon: string; sep?: boolean };
 const menus: Record<string, MenuItem[]> = {
-  "services/": services.map((s) => ({ label: s.title, href: `services/${s.id}/`, icon: s.icon })),
+  "services/": [...services.map((s) => ({ label: s.title, href: `services/${s.id}/`, icon: s.icon })), { label: "Panasonic Phone Systems", href: "panasonic-solutions/", icon: "award", sep: true }],
   "industries/": industries.map((i) => ({ label: i.title, href: `industries/${i.id}/`, icon: i.icon })),
 };
 ---

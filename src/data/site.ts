@@ -22,8 +22,9 @@ export const site = {
   // Not shown on the pages (his choice); the town stays in titles and the business data.
   localArea: "the Philadelphia area",
 
-  // TODO: confirm the exact current Panasonic designation before publishing.
-  panasonicTitle: "Panasonic Authorized Dealer & Technician",
+  // Wording chosen by the owner. Note: Panasonic has exited the business phone
+  // market (announced 2020), so copy also covers refurbished equipment and support.
+  panasonicTitle: "Authorized Panasonic Dealer",
 
   // Contact form delivery: messages are relayed to the email above by
   // formsubmit.co. The first message ever sent triggers a one-time
@@ -48,7 +49,7 @@ export const heroStats = [
   { icon: "calendar", get value() { return `${yearsInBusiness()}+`; }, unit: "Years", label: "In business since 2006" },
   { icon: "users", value: "100+", unit: "", label: "Businesses supported" },
   { icon: "clock", value: "24", unit: "Hr", label: "Response time or less" },
-  { icon: "award", value: "", unit: "", label: "Panasonic Authorized Dealer" },
+  { icon: "award", value: "", unit: "", label: "Authorized Panasonic Dealer", href: "panasonic-solutions/" },
 ];
 
 // The "Industries We Serve" photo reel on the Home page. Photos live in
@@ -101,7 +102,7 @@ export const services = [
     photo: "business-communications-reception",
     image: "phone",
     title: "Business Communications",
-    card: "Business phone systems, PBX installation, programming, and authorized Panasonic sales and service.",
+    card: "Business phone systems, PBX installation, programming, and Panasonic sales, service, and repair.",
     text: "Business telephone systems, PBX solutions, and communications infrastructure, with specialized experience in Panasonic systems.",
   },
   {
@@ -172,6 +173,7 @@ export const industries = [
     image: "commercial",
     id: "commercial-properties",
     photo: "industries/garages-parking.jpg",
+    bannerFocus: "center 12%",
     photoAlt: "Parking garage entrance with ticket gate",
     title: "Commercial Properties",
     text: "Surveillance and technology for parking lots, garages, and commercial buildings, including multi-location operations.",
@@ -181,8 +183,8 @@ export const industries = [
 export const panasonic = [
   {
     icon: "phone",
-    title: "New Systems & Installation",
-    text: "New Panasonic business phone systems, supplied, installed, and programmed for the way your business takes calls.",
+    title: "New & Refurbished Equipment",
+    text: "New and refurbished Panasonic phones and system equipment, supplied, installed, and programmed for the way your business takes calls.",
   },
   {
     icon: "wrench",
@@ -255,11 +257,11 @@ export const serviceDetails: Record<string, Detail> = {
       { title: "Voicemail", text: "Voicemail configured for each person and department, so messages reach the right place." },
       { title: "Moves, Adds & Changes", text: "New extensions and updates whenever your staff, offices, or hours change." },
       { title: "Service & Repair", text: "Troubleshooting and repair for the phone system you already have." },
-      { title: "Panasonic Authorized", text: "Authorized dealer and technician for Panasonic business phone systems." },
+      { title: "Authorized Panasonic Dealer", text: "New and refurbished Panasonic equipment, plus service, repair, and programming for the system you already have." },
     ],
     when: ["Customers say they can't get through", "You've outgrown your current system", "You're moving or opening an office", "Your existing system needs service"],
     cta: "Let's Get Your Phones Working the Way They Should.",
-    link: { title: "Panasonic Phone Systems", text: "New systems, service, and support from an authorized dealer.", href: "panasonic-solutions/" },
+    link: { title: "Panasonic Phone Systems", text: "New and refurbished equipment, service, and support from an authorized Panasonic dealer.", href: "panasonic-solutions/" },
   },
   "software-support": {
     headline: "Software & Support for",
@@ -462,7 +464,8 @@ export const faqs: Record<string, Faq[]> = {
     { q: "Do you handle cabling and networks for large properties?", a: "Yes. We install the cabling and network equipment that connect cameras and systems across a large property." },
   ],
   panasonic: [
-    { q: "Do you sell new Panasonic business phone systems?", a: "Yes. RS Computer Solutions supplies, installs, and programs new Panasonic business phone systems." },
+    { q: "Panasonic discontinued its business phone systems. Can I still get support?", a: "Yes. Panasonic has left the business phone market, but your system doesn't stop working. RS Computer Solutions services, repairs, and reprograms Panasonic phone systems and keeps them running." },
+    { q: "Can I still buy Panasonic phones and equipment?", a: "Yes. We supply new and refurbished Panasonic phones and system equipment, and install and program them for you." },
     { q: "Can you repair an older Panasonic phone system or PBX?", a: "Yes. We troubleshoot and repair Panasonic phone systems and PBX equipment to keep your existing system working." },
     { q: "Can you change extensions, call routing, or greetings on our Panasonic system?", a: "Yes. We update extensions, call routing, greetings, and voicemail as your business changes." },
     { q: "What area do you serve for Panasonic phone service?", a: "We're based in Montgomery County, just outside Philadelphia, and serve businesses across Pennsylvania, New Jersey, and Delaware." },

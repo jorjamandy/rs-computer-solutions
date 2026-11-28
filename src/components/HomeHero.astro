@@ -37,7 +37,7 @@ const base = import.meta.env.BASE_URL;
             <span class="hh-label">{s.label}</span>
           </span>
         ) : (
-          <span class="hh-title">{s.label}</span>
+          s.href ? <a class="hh-title hh-link" href={`${base}${s.href}`}>{s.label}</a> : <span class="hh-title">{s.label}</span>
         )}
       </li>
     ))}
