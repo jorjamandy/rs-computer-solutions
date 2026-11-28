@@ -3,9 +3,10 @@ import HoverArrow from "../components/HoverArrow.astro";
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import PageHero from "../components/PageHero.astro";
-import { site } from "../data/site";
+import Faq from "../components/Faq.astro";
+import { site, faqs } from "../data/site";
 ---
-<Base current="contact/" title="Contact" description="Contact RS Computer Solutions about technical support or a technology project for your business.">
+<Base current="contact/" title="Contact Us: Free Consultation" description="Contact RS Computer Solutions in Elkins Park, PA about IT support, security cameras, phone systems, or a technology project. Free consultations, same-day replies.">
   <PageHero eyebrow="Contact">
     <h1>Let's Get Your Business <span class="hl">Connected.</span></h1>
     <p class="lede">Have a question, need technical support, or want to discuss a project? Get in touch with RS Computer Solutions.</p>
@@ -18,6 +19,7 @@ import { site } from "../data/site";
         <p>Consultations are free. Send a message about a project or an existing system and you'll hear back the same day.</p>
         <a class="contact-phone contact-email" href={`mailto:${site.email}`}>{site.email}</a>
         <dl>
+          <div><dt>Based In</dt><dd>{site.basedIn}</dd></div>
           <div><dt>Service Area</dt><dd>{site.serviceArea}</dd></div>
         </dl>
       </aside>
@@ -38,6 +40,7 @@ import { site } from "../data/site";
     </div>
 
   </section>
+  <Faq items={faqs.general} title="Questions About RS Computer Solutions" tint />
 </Base>
 
 <script>

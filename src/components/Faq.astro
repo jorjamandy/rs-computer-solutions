@@ -1,0 +1,29 @@
+---
+// Common questions, shown as expandable rows. The same questions are marked up
+// as FAQPage data so Google and AI assistants can quote the answers directly.
+import type { Faq } from "../data/site";
+interface Props { items: Faq[]; title?: string; eyebrow?: string; tint?: boolean }
+const { items, title = "Common Questions", eyebrow = "FAQ", tint = false } = Astro.props;
+const data = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+---
+<section class:list={["section", { tint }]}>
+  <div class="wrap faq-wrap">
+    <div class="section-head">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2>{title}</h2>
+    </div>
+    <div class="faq">
+      {items.map((f, i) => (
+        <details open={i === 0}>
+          <summary><h3>{f.q}</h3><span class="faq-plus" aria-hidden="true"></span></summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(data)} />
+</section>

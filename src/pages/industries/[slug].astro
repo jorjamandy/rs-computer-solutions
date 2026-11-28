@@ -13,7 +13,7 @@ const { industry } = Astro.props;
 const detail = industryDetails[industry.id];
 const base = import.meta.env.BASE_URL;
 ---
-<Base current="industries/" title={industry.title} description={industry.text}>
+<Base current="industries/" title={`IT & Security for ${industry.title} near Philadelphia`} description={`${industry.text} RS Computer Solutions, Elkins Park, PA, serving PA, NJ, and DE.`}>
   <PageHero eyebrow="Industries">
     <h1>{detail.headline} <span class="hl">{detail.highlight}</span></h1>
     <p class="lede">{detail.lede}</p>

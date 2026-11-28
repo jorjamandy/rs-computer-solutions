@@ -12,6 +12,16 @@ export const site = {
   email: "ron@myvirusfreecomputer.com",
   serviceArea: "Pennsylvania, New Jersey, and Delaware",
 
+  // Search engines and AI answers use these to place the business on the map.
+  url: "https://rscomputersolutions.com",
+  city: "Elkins Park",
+  county: "Montgomery County",
+  region: "PA",
+  postalCode: "19027",
+  founded: "2006",
+  basedIn: "Elkins Park, PA (Montgomery County)",
+  localArea: "the Philadelphia area",
+
   // TODO: confirm the exact current Panasonic designation before publishing.
   panasonicTitle: "Panasonic Authorized Dealer & Technician",
 
@@ -346,4 +356,83 @@ export const industryDetails: Record<string, IndustryDetail> = {
     projects: ["Bringing a new lot or garage online", "Replacing an outdated camera system", "Adding coverage to existing sites", "Viewing multiple properties in one place"],
     cta: "Let's Protect Your Property.",
   },
+};
+
+// ─── Search: page titles and common questions ─────────────────────────────────
+// Titles name the service and the area, because that's how people search
+// ("security camera installation Montgomery County PA"). The questions show on
+// each page and are also marked up so Google and AI assistants can quote them.
+
+export const serviceSeo: Record<string, { title: string; description: string }> = {
+  "it-networking": {
+    title: "Business IT & Network Installation in Montgomery County, PA",
+    description: "Business network design, structured cabling, Wi-Fi, and servers, installed and supported by RS Computer Solutions of Elkins Park, PA. Serving the Philadelphia area, PA, NJ, and DE.",
+  },
+  "security-surveillance": {
+    title: "Business Security Camera Installation in Montgomery County, PA",
+    description: "Commercial security camera systems designed, installed, and supported for offices, shops, parking lots, and garages. Based in Elkins Park, PA, serving PA, NJ, and DE.",
+  },
+  "business-communications": {
+    title: "Business Phone Systems & PBX Installation in Montgomery County, PA",
+    description: "Business phone systems and PBX installation, programming, and repair, including Panasonic systems. RS Computer Solutions, Elkins Park, PA, serving PA, NJ, and DE.",
+  },
+  "software-support": {
+    title: "Business IT Support, Microsoft 365 & QuickBooks Help in Montgomery County, PA",
+    description: "Hands-on IT support for businesses: Microsoft 365, QuickBooks, dental practice software, user accounts, and everyday troubleshooting. Based in Elkins Park, PA.",
+  },
+  "virus-removal": {
+    title: "Business Virus, Malware & Ransomware Removal in Montgomery County, PA",
+    description: "Virus, malware, and ransomware removal for business computers, plus antivirus protection and security checkups. RS Computer Solutions, Elkins Park, PA.",
+  },
+};
+
+export type Faq = { q: string; a: string };
+
+const generalFaqs: Faq[] = [
+  { q: "Where is RS Computer Solutions located?", a: "RS Computer Solutions is based in Elkins Park, Pennsylvania, in Montgomery County just outside Philadelphia. We work with businesses across Pennsylvania, New Jersey, and Delaware." },
+  { q: "What does RS Computer Solutions do?", a: "We install and support the technology businesses run on: computer networks and Wi-Fi, structured cabling, security camera systems, business phone systems including Panasonic, Microsoft 365 and business software, and virus and malware removal." },
+  { q: "How long has RS Computer Solutions been in business?", a: "RS Computer Solutions has been serving businesses since 2006." },
+  { q: "Is the first consultation free?", a: "Yes. Consultations are free. Send a message about a project or an existing system and you'll hear back the same day." },
+  { q: "How do I contact RS Computer Solutions?", a: "Use the contact form on rscomputersolutions.com or email ron@myvirusfreecomputer.com. We respond within 24 hours, usually the same day." },
+  { q: "What kinds of businesses do you work with?", a: "Dental and healthcare practices, law firms and professional offices, restaurants and retail stores, parking lots, garages, and commercial properties, and small and growing businesses of all kinds." },
+];
+
+export const faqs: Record<string, Faq[]> = {
+  general: generalFaqs,
+  "it-networking": [
+    { q: "Do you install business networks and structured cabling?", a: "Yes. We design and install wired and wireless networks and clean, labeled structured cabling for offices, shops, and commercial buildings, then keep them maintained." },
+    { q: "Can you fix Wi-Fi that doesn't reach the whole building?", a: "Yes. We plan wireless coverage around your space so staff and guests get reliable Wi-Fi everywhere, not just near the router." },
+    { q: "Do you set up servers and shared files?", a: "Yes. We set up servers, domains, shared files, and user access properly, and replace aging servers that are slow or out of space." },
+    { q: "When should a business call about its network?", a: "When you're opening or moving into a new location, the network is slow or keeps dropping, your server is aging, or you're adding staff, offices, or locations." },
+  ],
+  "security-surveillance": [
+    { q: "Do you install security cameras for businesses?", a: "Yes. We design, install, and support commercial security camera systems for offices, retail stores, restaurants, parking lots, garages, and commercial buildings." },
+    { q: "Can I watch my business cameras from my phone?", a: "Yes. The systems we install let you view live and recorded video on your phone, tablet, or computer from anywhere." },
+    { q: "Can you add cameras to or repair an existing system?", a: "Yes. We repair, upgrade, and expand camera systems that are already in place, including adding coverage for blind spots." },
+    { q: "Do you handle parking lots, garages, and multiple locations?", a: "Yes. We cover entrances, exits, pay areas, and every level of lots and garages, and set up consistent systems across multi-location operations." },
+  ],
+  "business-communications": [
+    { q: "Do you install business phone systems?", a: "Yes. We supply, install, and program complete business phone and PBX systems for offices of every size, including extensions, ring groups, auto attendants, and voicemail." },
+    { q: "Can you service or repair the phone system we already have?", a: "Yes. We troubleshoot and repair existing business phone systems and handle moves, adds, and changes as your staff or offices change." },
+    { q: "Do you work on Panasonic phone systems?", a: "Yes. RS Computer Solutions sells, installs, programs, and services Panasonic business phone systems." },
+    { q: "Our customers say they can't get through. Can you help?", a: "Yes. We set up call routing, ring groups, and after-hours greetings so every call reaches the right person or a professional voicemail." },
+  ],
+  "software-support": [
+    { q: "Do you support Microsoft 365 and business email?", a: "Yes. We set up and support Microsoft 365 email, office applications, and accounts for your whole team." },
+    { q: "Can you help with QuickBooks?", a: "Yes. We install, upgrade, and troubleshoot QuickBooks and other accounting software." },
+    { q: "Do you support dental practice software?", a: "Yes. We install and support dental practice software including Dentrix, Eaglesoft, and Carestream, along with the servers and computers it runs on." },
+    { q: "Do you offer remote and on-site IT support?", a: "Yes. We help remotely and on-site when a program, computer, or printer stops working." },
+  ],
+  "virus-removal": [
+    { q: "Can you remove a virus or malware from a business computer?", a: "Yes. We thoroughly clean infected computers, then install antivirus protection and updates so the problem doesn't come back." },
+    { q: "What should I do if I see a ransom message?", a: "Disconnect the computer from the network and contact us right away. We help contain the damage and get your business back to work." },
+    { q: "Someone clicked a suspicious link. Should we be worried?", a: "Get it checked. We can review the computer and your network, remove anything harmful, and put safeguards in place." },
+    { q: "Do you offer security checkups?", a: "Yes. We review your computers and network to find problems early, and give your staff practical guidance on email and password safety." },
+  ],
+  panasonic: [
+    { q: "Do you sell new Panasonic business phone systems?", a: "Yes. RS Computer Solutions supplies, installs, and programs new Panasonic business phone systems." },
+    { q: "Can you repair an older Panasonic phone system or PBX?", a: "Yes. We troubleshoot and repair Panasonic phone systems and PBX equipment to keep your existing system working." },
+    { q: "Can you change extensions, call routing, or greetings on our Panasonic system?", a: "Yes. We update extensions, call routing, greetings, and voicemail as your business changes." },
+    { q: "What area do you serve for Panasonic phone service?", a: "We're based in Elkins Park, PA, and serve businesses across Pennsylvania, New Jersey, and Delaware." },
+  ],
 };

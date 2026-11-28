@@ -4,9 +4,10 @@ import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import PageHero from "../components/PageHero.astro";
 import Cta from "../components/Cta.astro";
-import { site, panasonic } from "../data/site";
+import Faq from "../components/Faq.astro";
+import { faqs, site, panasonic } from "../data/site";
 ---
-<Base current="services/" title="Panasonic Phone Systems" description="New Panasonic business phone systems plus service, repair, programming, and ongoing support from RS Computer Solutions, an authorized dealer and technician.">
+<Base current="services/" title="Panasonic Phone Systems: Sales, Service & Repair in the Philadelphia Area" description="New Panasonic business phone systems plus service, repair, programming, and ongoing support from RS Computer Solutions, an authorized dealer and technician.">
   <PageHero eyebrow={site.panasonicTitle}>
     <h1>Panasonic Phone Systems: <span class="hl">Sales, Service &amp; Support.</span></h1>
     <p class="lede">Whether you need a new Panasonic system or expert service for the one you already rely on, you get an authorized dealer and technician who knows these systems inside and out.</p>
@@ -37,6 +38,8 @@ import { site, panasonic } from "../data/site";
       </div>
     </div>
   </section>
+
+  <Faq items={faqs.panasonic} title="Panasonic Phone Systems: Common Questions" tint />
 
   <Cta title="Let's Talk." text="Tell us what your business needs. We'll help you find the right solution." />
 </Base>

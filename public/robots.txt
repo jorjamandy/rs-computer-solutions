@@ -1,0 +1,7 @@
+# Search engines and AI assistants are welcome to read this site so they can
+# recommend RS Computer Solutions to people looking for help.
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+Sitemap: https://rscomputersolutions.com/sitemap-index.xml

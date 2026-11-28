@@ -10,10 +10,43 @@ import Logo from "../components/Logo.astro";
 import Icon from "../components/Icon.astro";
 import { site, nav, footerNav, services, industries } from "../data/site";
 
-interface Props { title?: string; description?: string; current: string }
-const { title, description = site.description, current } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Complete Technology Solutions for Your Business`;
+interface Props { title?: string; fullTitle?: string; description?: string; current: string; schema?: object[] }
+const { title, description = site.description, current, schema = [] } = Astro.props;
+const fullTitle = Astro.props.fullTitle ?? (title ? `${title} | ${site.name}` : `${site.name} | Complete Technology Solutions for Your Business`);
 const base = import.meta.env.BASE_URL;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL("/images/og-card.jpg", site.url).href;
+
+// The business itself, on every page, so Google and AI tools know who this is,
+// where it's based, and what it does.
+const business = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": `${site.url}/#business`,
+  name: site.name,
+  legalName: site.legalName,
+  url: `${site.url}/`,
+  email: site.email,
+  image: ogImage,
+  logo: ogImage,
+  description: site.description,
+  foundingDate: site.founded,
+  address: { "@type": "PostalAddress", addressLocality: site.city, addressRegion: site.region, postalCode: site.postalCode, addressCountry: "US" },
+  areaServed: [
+    { "@type": "AdministrativeArea", name: "Montgomery County, PA" },
+    { "@type": "City", name: "Philadelphia, PA" },
+    { "@type": "State", name: "Pennsylvania" },
+    { "@type": "State", name: "New Jersey" },
+    { "@type": "State", name: "Delaware" },
+  ],
+  knowsAbout: ["Business IT support", "Computer networking", "Structured cabling", "Security camera installation", "Business phone systems", "Panasonic phone systems", "Microsoft 365", "QuickBooks", "Dental practice software", "Virus and malware removal"],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Business technology services",
+    itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, description: s.text, url: `${site.url}/services/${s.id}/` } })),
+  },
+};
+const website = { "@context": "https://schema.org", "@type": "WebSite", "@id": `${site.url}/#website`, name: site.name, url: `${site.url}/`, publisher: { "@id": `${site.url}/#business` } };
 const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
 
 type MenuItem = { label: string; href: string; icon: string; sep?: boolean };
@@ -32,6 +65,20 @@ const menus: Record<string, MenuItem[]> = {
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="canonical" href={canonical} />
+    <meta name="geo.region" content="US-PA" />
+    <meta name="geo.placename" content={site.city} />
+    <script type="application/ld+json" set:html={JSON.stringify([business, website, ...schema])} />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="preload" href={manropeUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
@@ -92,7 +139,8 @@ const menus: Record<string, MenuItem[]> = {
           <h2>Contact</h2>
           <ul>
             {site.email && <li><a href={`mailto:${site.email}`}>{site.email}</a></li>}
-            <li>{site.serviceArea}</li>
+            <li>Based in {site.basedIn}</li>
+            <li>Serving {site.serviceArea}</li>
           </ul>
         </div>
       </div>
