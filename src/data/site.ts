@@ -20,9 +20,13 @@ export const site = {
   // confirmation email to that address, which must be clicked to activate it.
 };
 
+// Read the date when a page renders, not when this file loads: on Cloudflare
+// Workers the clock reads 1970 at load time, which showed "-36 Years".
+const yearsInBusiness = () => new Date().getFullYear() - 2006;
+
 // The quick-stats band on the Home and About pages.
 export const stats = [
-  { value: `${new Date().getFullYear() - 2006}`, unit: "Years", label: "In business since 2006" },
+  { get value() { return `${yearsInBusiness()}`; }, unit: "Years", label: "In business since 2006" },
   { value: "100+", unit: "", label: "Businesses supported" },
   { value: "24", unit: "Hr", label: "Response time or less" },
   { value: "500+", unit: "", label: "Systems installed" },
@@ -31,7 +35,7 @@ export const stats = [
 // The navy band directly under the Home page hero. An entry with no value
 // shows its label as a single bold line (used for the Panasonic badge).
 export const heroStats = [
-  { icon: "calendar", value: `${new Date().getFullYear() - 2006}+`, unit: "Years", label: "In business since 2006" },
+  { icon: "calendar", get value() { return `${yearsInBusiness()}+`; }, unit: "Years", label: "In business since 2006" },
   { icon: "users", value: "100+", unit: "", label: "Businesses supported" },
   { icon: "clock", value: "24", unit: "Hr", label: "Response time or less" },
   { icon: "award", value: "", unit: "", label: "Panasonic Authorized Dealer" },
