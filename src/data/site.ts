@@ -19,7 +19,7 @@ export const site = {
   region: "PA",
   postalCode: "19027",
   founded: "2006",
-  basedIn: "Elkins Park, PA (Montgomery County)",
+  // Not shown on the pages (his choice); the town stays in titles and the business data.
   localArea: "the Philadelphia area",
 
   // TODO: confirm the exact current Panasonic designation before publishing.
@@ -144,6 +144,8 @@ export const industries = [
     icon: "tooth",
     image: "dental",
     id: "dental-healthcare",
+    photo: "industries/dental-healthcare.jpg",
+    photoAlt: "Modern dental operatory with patient chair and x-ray screen",
     title: "Dental & Healthcare Practices",
     text: "Dependable practice technology, networking, communications, and specialized software support.",
   },
@@ -151,6 +153,8 @@ export const industries = [
     icon: "building",
     image: "office",
     id: "professional-offices",
+    photo: "industries/professional-offices.jpg",
+    photoAlt: "Open professional office with computer workstations",
     title: "Professional Offices",
     text: "IT infrastructure, business communications, and technical support for law firms and professional services.",
   },
@@ -158,6 +162,8 @@ export const industries = [
     icon: "store",
     image: "restaurant",
     id: "retail-restaurants",
+    photo: "industries/restaurants-retail.jpg",
+    photoAlt: "Restaurant dining room with set tables",
     title: "Retail & Restaurants",
     text: "Networking, phones, security cameras, and everyday technology support for pizza shops, restaurants, and retail stores.",
   },
@@ -165,6 +171,8 @@ export const industries = [
     icon: "parking",
     image: "commercial",
     id: "commercial-properties",
+    photo: "industries/garages-parking.jpg",
+    photoAlt: "Parking garage entrance with ticket gate",
     title: "Commercial Properties",
     text: "Surveillance and technology for parking lots, garages, and commercial buildings, including multi-location operations.",
   },
@@ -389,7 +397,7 @@ export const serviceSeo: Record<string, { title: string; description: string }> 
 export type Faq = { q: string; a: string };
 
 const generalFaqs: Faq[] = [
-  { q: "Where is RS Computer Solutions located?", a: "RS Computer Solutions is based in Elkins Park, Pennsylvania, in Montgomery County just outside Philadelphia. We work with businesses across Pennsylvania, New Jersey, and Delaware." },
+  { q: "Where is RS Computer Solutions located?", a: "RS Computer Solutions is based in Montgomery County, Pennsylvania, just outside Philadelphia. We work with businesses across Pennsylvania, New Jersey, and Delaware." },
   { q: "What does RS Computer Solutions do?", a: "We install and support the technology businesses run on: computer networks and Wi-Fi, structured cabling, security camera systems, business phone systems including Panasonic, Microsoft 365 and business software, and virus and malware removal." },
   { q: "How long has RS Computer Solutions been in business?", a: "RS Computer Solutions has been serving businesses since 2006." },
   { q: "Is the first consultation free?", a: "Yes. Consultations are free. Send a message about a project or an existing system and you'll hear back the same day." },
@@ -429,10 +437,34 @@ export const faqs: Record<string, Faq[]> = {
     { q: "Someone clicked a suspicious link. Should we be worried?", a: "Get it checked. We can review the computer and your network, remove anything harmful, and put safeguards in place." },
     { q: "Do you offer security checkups?", a: "Yes. We review your computers and network to find problems early, and give your staff practical guidance on email and password safety." },
   ],
+  "dental-healthcare": [
+    { q: "Do you provide IT support for dental offices?", a: "Yes. We set up and support the servers, networks, front-desk and operatory computers, phones, and security cameras dental and healthcare practices rely on." },
+    { q: "Which dental practice software do you support?", a: "We install and support dental practice software including Dentrix, Eaglesoft, and Carestream, along with the server and network it depends on." },
+    { q: "Can you help when we open, buy, or move a practice?", a: "Yes. We handle technology for new practices, practice purchases and mergers, software switches, and added operatories or second locations." },
+    { q: "Do you serve dental practices outside Montgomery County?", a: "Yes. We're based in Montgomery County, just outside Philadelphia, and work with practices across Pennsylvania, New Jersey, and Delaware." },
+  ],
+  "professional-offices": [
+    { q: "Do you provide IT support for law firms?", a: "Yes. We support law firms and professional offices with networks, servers, file access, Microsoft 365, phone systems, and virus protection for sensitive client information." },
+    { q: "Can staff access files securely from home?", a: "Yes. We set up user accounts and secure remote access so the right people can reach the right files in the office or working remotely." },
+    { q: "Do you set up phone systems for professional offices?", a: "Yes. We install multi-line business phone systems with extensions, call routing, and voicemail." },
+    { q: "Can you replace an aging office server?", a: "Yes. We replace and set up servers, and handle office moves, expansions, and new staff setups." },
+  ],
+  "retail-restaurants": [
+    { q: "Do you install security cameras for restaurants and stores?", a: "Yes. We install cameras covering the counter, register, kitchen, and entrances, and you can watch from your phone wherever you are." },
+    { q: "Our phones miss takeout orders. Can you help?", a: "Yes. We set up phone lines and systems that keep up with a busy counter and takeout orders." },
+    { q: "Do you set up Wi-Fi for customers and staff?", a: "Yes. We install dependable networks and Wi-Fi for registers, staff, and customers." },
+    { q: "Do you work with small shops like pizza places?", a: "Yes. We work with neighborhood pizza shops, restaurants, and retail stores, from a single location to several." },
+  ],
+  "commercial-properties": [
+    { q: "Do you install cameras for parking lots and garages?", a: "Yes. We design and install camera systems covering entrances, exits, pay areas, and every level, with equipment suited to outdoor conditions." },
+    { q: "Can I view several properties in one place?", a: "Yes. Owners and managers can check any property from a phone or computer, and we keep systems consistent across all of your sites." },
+    { q: "Can you upgrade an outdated camera system?", a: "Yes. We replace outdated systems, repair existing ones, and add coverage as your properties change." },
+    { q: "Do you handle cabling and networks for large properties?", a: "Yes. We install the cabling and network equipment that connect cameras and systems across a large property." },
+  ],
   panasonic: [
     { q: "Do you sell new Panasonic business phone systems?", a: "Yes. RS Computer Solutions supplies, installs, and programs new Panasonic business phone systems." },
     { q: "Can you repair an older Panasonic phone system or PBX?", a: "Yes. We troubleshoot and repair Panasonic phone systems and PBX equipment to keep your existing system working." },
     { q: "Can you change extensions, call routing, or greetings on our Panasonic system?", a: "Yes. We update extensions, call routing, greetings, and voicemail as your business changes." },
-    { q: "What area do you serve for Panasonic phone service?", a: "We're based in Elkins Park, PA, and serve businesses across Pennsylvania, New Jersey, and Delaware." },
+    { q: "What area do you serve for Panasonic phone service?", a: "We're based in Montgomery County, just outside Philadelphia, and serve businesses across Pennsylvania, New Jersey, and Delaware." },
   ],
 };

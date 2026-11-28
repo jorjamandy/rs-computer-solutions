@@ -26,7 +26,7 @@ const schema = [
 ];
 ---
 <Base current="services/" title={seo.title} description={seo.description} schema={schema}>
-  <PageHero eyebrow="Services">
+  <PageHero eyebrow="Services" photo={`services/${service.photo}.jpg`} photoAlt={`${service.title} for businesses`}>
     <h1>{detail.headline} <span class="hl">{detail.highlight}</span></h1>
     <p class="lede">{detail.lede}</p>
     <div class="actions">

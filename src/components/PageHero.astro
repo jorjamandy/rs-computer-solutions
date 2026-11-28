@@ -1,12 +1,22 @@
 ---
 import Wave from "./Wave.astro";
-interface Props { home?: boolean; eyebrow?: string; fill?: string }
-const { home = false, eyebrow, fill = "#FFFFFF" } = Astro.props;
+// Top section of inner pages. Pass `photo` (a path under /images/) to show a
+// rounded photo beside the headline; it drops below the text on phones.
+interface Props { home?: boolean; eyebrow?: string; fill?: string; photo?: string; photoAlt?: string; photoFocus?: string }
+const { home = false, eyebrow, fill = "#FFFFFF", photo, photoAlt = "", photoFocus = "center" } = Astro.props;
+const base = import.meta.env.BASE_URL;
 ---
-<section class:list={["hero", { "hero-home": home }]}>
-  <div class="wrap hero-inner">
-    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-    <slot />
+<section class:list={["hero", { "hero-home": home, "hero-has-photo": photo }]}>
+  <div class:list={["wrap hero-inner", { "hero-split": photo }]}>
+    <div>
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <slot />
+    </div>
+    {photo && (
+      <div class="hero-photo">
+        <img src={`${base}images/${photo}`} alt={photoAlt} loading="eager" fetchpriority="high" style={`object-position:${photoFocus}`} />
+      </div>
+    )}
   </div>
   <Wave fill={fill} />
 </section>
