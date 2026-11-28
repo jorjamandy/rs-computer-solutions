@@ -9,6 +9,7 @@ import { services, beyond } from "../data/site";
 const base = import.meta.env.BASE_URL;
 ---
 <Base current="">
+  <link slot="head" rel="preload" as="image" href={`${base}images/hero-cables.webp`} fetchpriority="high" />
   <HomeHero />
 
   <section class="section section-flush wwd" data-reveal>
