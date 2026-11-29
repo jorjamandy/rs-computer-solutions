@@ -1,9 +1,19 @@
 ---
 import Wave from "./Wave.astro";
-interface Props { home?: boolean; eyebrow?: string; fill?: string }
-const { home = false, eyebrow, fill = "#FFFFFF" } = Astro.props;
+// Top section of inner pages. With `photo` (a path under /images/), the photo
+// fills the right side of the header with a curved left edge and a maroon
+// trim line that echoes the logo swoosh.
+interface Props { home?: boolean; eyebrow?: string; fill?: string; photo?: string; photoAlt?: string; photoFocus?: string }
+const { home = false, eyebrow, fill = "#FFFFFF", photo, photoAlt = "", photoFocus = "center" } = Astro.props;
+const base = import.meta.env.BASE_URL;
 ---
-<section class:list={["hero", { "hero-home": home }]}>
+<section class:list={["hero", { "hero-home": home, "hero-half": photo }]}>
+  {photo && (
+    <div class="hero-curve-trim" aria-hidden="true"></div>
+    <div class="hero-half-photo">
+      <img src={`${base}images/${photo}`} alt={photoAlt} loading="eager" fetchpriority="high" style={`object-position:${photoFocus}`} />
+    </div>
+  )}
   <div class="wrap hero-inner">
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <slot />

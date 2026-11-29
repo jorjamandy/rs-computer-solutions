@@ -15,7 +15,7 @@ const detail = industryDetails[industry.id];
 const base = import.meta.env.BASE_URL;
 ---
 <Base current="industries/" title={`IT & Security for ${industry.title} near Philadelphia`} description={`${industry.text} RS Computer Solutions, Elkins Park, PA, serving PA, NJ, and DE.`}>
-  <PageHero eyebrow="Industries">
+  <PageHero eyebrow="Industries" photo={industry.photo} photoAlt={industry.photoAlt} photoFocus={industry.bannerFocus ?? "center"}>
     <h1>{detail.headline} <span class="hl">{detail.highlight}</span></h1>
     <p class="lede">{detail.lede}</p>
     <div class="actions">
@@ -25,9 +25,6 @@ const base = import.meta.env.BASE_URL;
   </PageHero>
 
   <section class="section-sm">
-    <div class="wrap">
-      <div class="page-banner"><img src={`${base}images/${industry.photo}`} alt={industry.photoAlt} loading="eager" style={`object-position:${industry.bannerFocus ?? "center"}`} /></div>
-    </div>
     <div class="wrap detail">
       <div>
         <h2>What We Handle</h2>
